@@ -49,13 +49,15 @@ pip install -r requirements.txt
     
     If another code is used to extract the coordinates and the information about the distance is missing, make an empty column called distance
     - **segmenting_function**: 'MaskRCNN_Deployment.segmentation_mrcnn' for AI method # 'Nuclei_segmentation.nuclei_location_extraction' for threholding method 
-    - **AI_cell_segmentation**: True ;use an AI model to compute the segmentation. Setting True would initialize the model only once at the beginning of the script.
+    - **AI_cell_segmentation**: True ; use an AI model to compute the segmentation. Setting True would initialize the model only once at the beginning of the script.
     - **save_coordinates**: True ; save a csv file with the coordinates for each plate
     - **use_cpu_segmentation**: True ; specify weather the computtion should happen on a cpu
     - **gpu_AI**: 0 ; if use_cpu_segmentation == False, specify the decive number where to run the computation
-    - **min_cell_size**: 200 ;min area of the cell, all the object with smaller area will be removed
-    - **max_cell_size**: 100000 ;max area of the cell, all the object with bigger area will be removed
+    - **min_cell_size**: 200 ; min area of the cell, all the object with smaller area will be removed
+    - **max_cell_size**: 100000 ; max area of the cell, all the object with bigger area will be removed
     - **visualization**: False ; if true, the segmentation masks of the entire field will be visualizaed (using matplotlib). NOTE: we suggest to visualize the masks for testing, but to turn it off during the processing of large screens
+    - **n_of_workers**: 2 ; How many cores of your cpu do you want to use. Each will compute a well.
+
     
     **Embeddings only parameters**
     - **device**: "0" ; specify the device you want to use. Could be 'cpu', 'cuda', or a specific device name
@@ -65,12 +67,16 @@ pip install -r requirements.txt
     - **visualize_masks**: False ; visualize the segmentation mask from each channel. NOTE: we suggest to visualize the masks for testing, but to turn it off during the processing of large screens
     - **visualize_crops**: False ; visualizes the crop of the cell. This helps setting the best ROI size, but we suggest to visualize the crop for testing, but to turn it off during the processing of large screens
     
-   **AWS settings**
+   **AWS specific settings**
     - **s3_bucket**: 'your-bucket-name'
-    - **subset**: 'A' [TO BE CHANGED]
+    - **amazon_image_id:**: 'ami-08a0d1e16fc3f61ea', an up to date AMI for the the machines you want to use
+    - **subnet_id**: 'subnet-XXXXX' ; specify which subnet you want to use using it's ARN
+    - **security_group_id**: 'sg-XXXXX' ; specify which security group you want to use using it's ARN
+    - **region**: 'us-east-1' ; specify which AWS region you want to use
+    - **nb_subsets**: 2 ; How many virtual machines do you want to use, this will launch N machines FOR EACH plate specified.
+    For the number of subsets here are some guidances. If you have a bigger dataset, you can use several virtual machines, each will compute a subset of your plate.
+    Each machine computes 40 wells in parallel, if you have 240 wells in your plate for instance : 240/40 = 6 subsets would be the most optimal.
   
-  
-      
 2. **Execute Analysis**:
     
    If running the code locally:  
