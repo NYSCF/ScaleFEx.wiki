@@ -1,0 +1,42 @@
+## ScaleFEx℠ on AWS
+
+Follow this technical documentation to deploy ScaleFEx on the AWS cloud. 
+
+**Step 1: Set Up IAM Policy and User Permissions**
+
+This first step is for the administrator of the account to take care of. You will create an account with the necessary permissions to deploy ScaleFEx.
+Use the admin account to log in to the AWS Management Console.
+
+- Navigate to the IAM service. Go to **Users** > **Add user**. Enter a user name (e.g., `scalefex-user`). Creating a specific user with limited permissions follows the principle of least privilege, by restricting access to only what is necessary.
+- Navigate to the IAM service. Go to **Policies** > **Create policy**. Copy and paste the content of the JSON file available in the Template folder of the the repository
+    
+    Enter the following name  for the policy (e.g., `CloudFormationS3ExecutionPolicy`) and create the policy.
+    
+- Go to **Users** > select the `scalefex` user > **Permissions** > **Add permissions**. Attach the `CloudFormationS3ExecutionPolicy`.
+
+**Step 2: Prepare and Execute CloudFormation Templates**
+
+Now log back into the AWS console as the newly created scalefex user. 
+
+- Navigate to the **S3** service. Create a new bucket using the default configuration. For each experiment, create a folder within the S3 bucket named after the experiment. Upload the data into the respective folders.
+- Navigate to the **CloudFormation** service. Create a stack, upload the `infrastructure.yaml` file available [here](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/Infrastructure.yaml) and follow the prompts.
+    
+    Execute the cloudformation template. It will create the security infrastructure that will allow you to compute ScaleFEx safely.
+    
+Steps 1 and 2 are initialization steps that will only need to be followed once. They enable the ScaleFEx implementation to run.
+
+**Step 3: Run ScaleFEx** 
+
+This last step will be followed for each run to be computed. It will create and then delete the infrastructure specific to your run.
+
+In the top right corner of the AWS console, make sure to switch to your region of choice.
+
+Create another cloudformation stack, upload the `scalefex_init.yaml` file available [here](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/ScaleFEx_init.yaml), fill-in the necessary based parameters. Refer to our documentation [here](https://github.com/NYSCF/ScaleFEx/wiki).
+
+Make sure to follow the example provided as default parameters.
+
+This will create a first EC2 instance that will execute some checks, launch the instances that will execute your computation in parallel, and monitor all theses machines.
+
+Your output will then be progressively accessible in the S3 bucket under the “resultfolder”. Once the computation is over, the instances will terminate themselves. Make sure that it is the case by going to the EC2 and checking that there are no Instances running. 
+
+===
