@@ -1,9 +1,10 @@
 ## Should you use the cloud?
 
 Image analysis is a computer intensive task and depending on your dataset can be very time consuming. If do not have the computing power necessary to deploy such thing you should like at cloud computing as an alternative.
-The cloud of AWS allows you to rent computing power on an 'on-demand' basis. You only pay for what you use which makes it a cost efficient for such workflow.
-With ScaleFEx on AWS, we built a begginner friendly approach, leveraging Infrastructure As A Service, that enables a performant and cost effective deployment.
+The cloud of AWS allows you to rent computing power on an 'on-demand' basis. You only pay for what you use which makes it cost efficient for such workflow.
 The highly parallelizable nature of ScaleFEx makes it easy to divide any dataset into smaller parts that will be computed at the same time on different machines. 
+With ScaleFEx on AWS, we built a begginner friendly approach, leveraging Infrastructure As A Service, that enables a performant and cost effective deployment.
+
 
 ## How to deploy?
 
