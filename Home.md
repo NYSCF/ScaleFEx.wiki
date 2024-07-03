@@ -69,12 +69,12 @@ pip install -r requirements.txt
     
    **AWS specific settings**
     - **s3_bucket**: 'your-bucket-name'
-    - **amazon_image_id:**: 'ami-08a0d1e16fc3f61ea', an up to date AMI for the the machines you want to use
     - **subnet_id**: 'subnet-XXXXX' ; specify which subnet you want to use using it's ARN
     - **security_group_id**: 'sg-XXXXX' ; specify which security group you want to use using it's ARN
     - **region**: 'us-east-1' ; specify which AWS region you want to use
+    - **amazon_image_id:**: 'ami-08a0d1e16fc3f61ea'. This is specific to your region, and gets updated by AWS every week. Make sure to use an up to date AMI.
     - **nb_subsets**: 2 ; How many virtual machines do you want to use, this will launch N machines FOR EACH plate specified.
-    
+
     For the number of subsets here are some guidances. If you have a bigger dataset, you can use several virtual machines, each will compute a subset of your plate.
     Each machine computes 40 wells in parallel, if you have 240 wells in your plate for instance : 240/40 = 6 subsets would be the most optimal.
   
