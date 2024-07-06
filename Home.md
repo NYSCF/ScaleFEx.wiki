@@ -21,7 +21,7 @@ pip install -r requirements.txt
 ### Usage
 
 1. **Set Parameters**: Configure `parameters.yaml` with your dataset paths and processing preferences.
-    - **vector_type**: Write 'scalefex' for the feature vector, 'embeddings' for the deep embeddings, '' if you want only the preprocessing part (specified below)
+    - **vector_type**: Write 'scalefex' for the feature vector, '' if you want only the preprocessing part (specified below)
     - **resource**: 'local' for local computation, 'AWS' for cloud computing
     - **n_of_workers**: 100 ;int, n of workers to use in parallel. ScaleFEx only
     - **exp_folder**: '/path/to/images/' ;
