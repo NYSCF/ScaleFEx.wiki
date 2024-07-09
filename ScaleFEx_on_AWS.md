@@ -41,7 +41,7 @@ This last step will be followed for each run to be computed. It will create and 
 In the top right corner of the AWS console, make sure to switch to your region of choice.
 First navigate to the AMI Catalog, and find the most recent AMI for the first product (Amazon Linux). I.E. 'ami-06c68f701d8090592'. Write it down for future use.
 
-Create another cloudformation stack, upload the `scalefex_init.yaml` file available [here](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/ScaleFEx_init.yaml), fill-in the necessary based parameters. Refer to our documentation [here](https://github.com/NYSCF/ScaleFEx/wiki).
+Create another cloudformation stack, upload the `scalefex_init.yaml` file available [here](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/ScaleFEx_init.yaml), fill-in the necessary based parameters. Refer to our documentation [here](https://github.com/NYSCF/ScaleFEx/wiki). If you want to save your parameters for future use, you can directly edit the Template after downloading it.
 
 Make sure to follow the example provided as default parameters.
 
