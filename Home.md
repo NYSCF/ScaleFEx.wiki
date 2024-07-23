@@ -29,7 +29,6 @@ Install the repository package:
 pip install .
 ```
 These steps will set up the environment with all necessary dependencies isolated to ensure everything works smoothly.
-```
 
 ### Usage
 
