@@ -5,7 +5,6 @@ The cloud of AWS allows you to rent computing power on an 'on-demand' basis. You
 The highly parallelizable nature of ScaleFEx makes it easy to divide any dataset into smaller parts that will be computed at the same time on different machines. 
 With ScaleFEx on AWS, we built a begginner friendly approach, leveraging Infrastructure As A Service, that enables a performant and cost effective deployment.
 
-
 ## How to deploy?
 
 Follow this technical documentation to deploy ScaleFEx on the AWS cloud. 
@@ -47,6 +46,12 @@ Make sure to follow the example provided as default parameters.
 
 This will create a first EC2 instance that will execute some checks, launch the instances that will execute your computation in parallel, and monitor all theses machines. With our default parameters theses checks will take 5 to 10 minutes. Navigate to EC2 and make sure that the 'Init' instance you just created in running. If it is terminated, restart from Step 1. 
 
-Your output will then be progressively accessible in the S3 bucket under the “resultfolder”. Once the computation is over, the instances will terminate themselves. Make sure that it is the case by going to the EC2 and checking that there are no Instances running. You should then delete your images from the S3 bucket to maintain costs to $0.
+Your output will then be progressively accessible in the S3 bucket under the “resultfolder”. Once the computation is over, the instances will terminate themselves. Make sure that it is the case by going to the EC2 and checking that there are no Instances running. You should then delete your images from the S3 bucket to maintain costs low.
+
+## What happens?
+
+The first infrastructure template creates a Virtual Private Cloud (VPC) and several subnets as well as a security group.
+It also creates an Instance profile that will be used by the different machines.
+Theses will then be referenced in the second template that will instanciate the AWS_scalefex_main python script which will divide the dataset into subsets as well as deploy and monitor the N processing machines that will extract the ScaleFEx features based on the parameters. The machines, after processing the data, will upload the results back to S3.
 
 ===
