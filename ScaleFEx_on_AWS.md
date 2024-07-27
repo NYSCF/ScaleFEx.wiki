@@ -1,6 +1,6 @@
 ## Should you use the cloud?
 
-Image analysis is a computer intensive task and depending on your dataset can be very time consuming. If do not have the computing power necessary to deploy such thing you should like at cloud computing as an alternative.
+Image analysis is a computer intensive task and depending on your dataset can be very resource and time consuming. If you do not have the computing power necessary to deploy such thing you should look at cloud computing as an alternative.
 The cloud of AWS allows you to rent computing power on an 'on-demand' basis. You only pay for what you use which makes it cost efficient for such workflow.
 The highly parallelizable nature of ScaleFEx makes it easy to divide any dataset into smaller parts that will be computed at the same time on different machines. 
 With ScaleFEx on AWS, we built a begginner friendly approach, leveraging Infrastructure As A Service, that enables a performant and cost effective deployment.
@@ -15,7 +15,7 @@ This first step is for the administrator of the account to take care of. You wil
 Use the admin account to log in to the AWS Management Console.
 
 - Navigate to the IAM service. Go to **Users** > **Add user**. Enter a user name (e.g., `scalefex-user`). Creating a specific user with limited permissions follows the principle of least privilege, by restricting access to only what is necessary.
-- Navigate to the IAM service. Go to **Policies** > **Create policy**. Copy and paste the content of the JSON file available in the Template folder of the the repository
+- Navigate to the IAM service. Go to **Policies** > **Create policy**. Copy and paste the content of the JSON file available in the Template folder of the repository
     
     Enter the following name  for the policy (e.g., `CloudFormationS3ExecutionPolicy`) and create the policy.
     
@@ -23,7 +23,7 @@ Use the admin account to log in to the AWS Management Console.
 
 **Step 2: Prepare and Execute CloudFormation Templates**
 
-Now log back into the AWS console as the newly created scalefex user. 
+Now log out of AWS and log back into the AWS console as the newly created scalefex user. 
 
 - Navigate to the **S3** service. Create a new bucket using the default configuration. For each new experiment, create a folder within the S3 bucket named after the experiment. Upload the data into the respective folders.
 
@@ -50,8 +50,14 @@ Your output will then be progressively accessible in the S3 bucket under the “
 
 ## What happens?
 
-The first infrastructure template creates a Virtual Private Cloud (VPC) and several subnets as well as a security group.
+Thanks to Infrastructure as code with the service Cloudformation, we are able to deploy several essential infrastructure on the cloud using a normalized code, a 'template'.
+The user can input some parameters when deploying the template that then will be passed to the infrastructure.
+
+The first template creates a Virtual Private Cloud (VPC) and several subnets as well as a security group.
 It also creates an Instance profile that will be used by the different machines.
-Theses will then be referenced in the second template that will instanciate the AWS_scalefex_main python script which will divide the dataset into subsets as well as deploy and monitor the N processing machines that will extract the ScaleFEx features based on the parameters. The machines, after processing the data, will upload the results back to S3.
+
+Theses will then be referenced in the second template that will instanciate the AWS_scalefex_main python script. This script will compute the 'flat field correction', divide the dataset into subsets as well as deploy and monitor the N processing machines that will extract the ScaleFEx features based on the parameters. 
+
+The machines, after processing the data, will upload the results back to S3 and be terminated automatically.
 
 ===
