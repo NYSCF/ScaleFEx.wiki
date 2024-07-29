@@ -5,36 +5,36 @@ Here are descriptions of the files included in the ScaleFEx git repository
 
 ### Local-Specific Files
 
-[`scalefex_main.py`](https://github.com/NYSCF/ScaleFEx/blob/main/scalefex_main.py):
+1. [`scalefex_main.py`](https://github.com/NYSCF/ScaleFEx/blob/main/scalefex_main.py): Contains main class for running the ScaleFEx pipeline using user-specified parameters (see Other Files: `parameters.yaml`)
+2. [`scalefex_utils.py`](https://github.com/NYSCF/ScaleFEx/blob/main/scalefex_utils.py): Contains helper functions for running main pipeline, including:
+   - a class that parallelizes feature extraction tasks via multiprocessing, 
+   - a parameter-validation function to ensure the user's parameters are formatted correctly, 
+   - a helper function to import local modules
 
-[`scalefex_utils.py`](https://github.com/NYSCF/ScaleFEx/blob/main/scalefex_utils.py):
+Testing via [pytest](https://docs.pytest.org/en/stable/):
 
-[`tests/parameters_test.yaml`]()
-
-[`tests/test_scalefex_main.py`]()
-
-[`tests/test_scalefex_utils.py`]()
+3. [`tests/parameters_test.yaml`](https://github.com/NYSCF/ScaleFEx/blob/main/tests/parameters_test.yaml): parameters file used for unit testing on the provided sample dataset
+4. [`tests/test_scalefex_main.py`](https://github.com/NYSCF/ScaleFEx/blob/main/tests/test_scalefex_main.py): tests for main pipeline class in `scalefex_main.py`
+5. [`tests/test_scalefex_utils.py`](https://github.com/NYSCF/ScaleFEx/blob/main/tests/test_scalefex_utils.py): tests for helper functions in `scalefex_utils.py`
 
 ### AWS-Specific Files
 
-[`AWS_scalefex_main.py`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_scalefex_main.py):
+1. [`AWS_scalefex_main.py`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_scalefex_main.py):
+2. [`AWS_scalefex_extraction.py`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_scalefex_extraction.py):
+3. [`AWS_requirements.txt`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_requirements.txt):
 
-[`AWS_scalefex_extraction.py`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_scalefex_extraction.py):
-
-[`AWS_requirements.txt`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_requirements.txt)
-
+[`Templates`](https://github.com/NYSCF/ScaleFEx/tree/main/Templates):
+1. [`CloudFormationS3ExecutionPolicy.json`](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/CloudFormationS3ExecutionPolicy.json):
+2. [`Infrastruction.yaml`](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/Infrastructure.yaml):
+3. [`ScaleFEx_init.yaml`](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/ScaleFEx_init.yaml):
 
 ### Other Files
 
-[`parameters.yaml`](https://github.com/NYSCF/ScaleFEx/blob/main/parameters.yaml)
-
-[`pytest.ini`](https://github.com/NYSCF/ScaleFEx/blob/main/pytest.ini)
-
-[`setup.py`](https://github.com/NYSCF/ScaleFEx/blob/main/setup.py)
-
-[`__init__.py`](https://github.com/NYSCF/ScaleFEx/blob/main/__init__.py)
-
-[`.gitignore`](https://github.com/NYSCF/ScaleFEx/blob/main/.gitignore)
+1. [`parameters.yaml`](https://github.com/NYSCF/ScaleFEx/blob/main/parameters.yaml): Parameters file for running ScaleFEx (to be modified by the user)
+2. [`pytest.ini`](https://github.com/NYSCF/ScaleFEx/blob/main/pytest.ini): Testing initialization file
+3. [`setup.py`](https://github.com/NYSCF/ScaleFEx/blob/main/setup.py): script for installing main ScaleFEx package via [pip](https://pip.pypa.io/en/stable/)
+4. [`__init__.py`](https://github.com/NYSCF/ScaleFEx/blob/main/__init__.py): required file for package installation
+5. [`.gitignore`](https://github.com/NYSCF/ScaleFEx/blob/main/.gitignore): file detailing local files to ignore in cloned repository
 
 ## Modules (separated by function)
 Each of these module directories contains:
@@ -44,18 +44,25 @@ Each of these module directories contains:
 4.  `tests/`: unit tests and testing data each function implemented in the main `.py` files
 ### [`Nuclei_segmentation`](https://github.com/NYSCF/ScaleFEx/tree/main/Nuclei_segmentation)
 This directory contains code for segmenting nuclei from the stained nuclei channel (e.g., DAPI, Hoechst)
-1. [`nuclei_location_extraction.py`](https://github.com/NYSCF/ScaleFEx/blob/main/Nuclei_segmentation/nuclei_location_extraction.py):
+1. [`nuclei_location_extraction.py`](https://github.com/NYSCF/ScaleFEx/blob/main/Nuclei_segmentation/nuclei_location_extraction.py): contains functions for computing a binary segmentation mask of nuclei and extracting their locations within each image
 
 ### [`ScaleFEx_from_crop`](https://github.com/NYSCF/ScaleFEx/tree/main/ScaleFEx_from_crop)
 This directory contains code for extracting ScaleFEx features from a single-cell, multi-channel image crop
-1. [`compute_ScaleFEx.py`](https://github.com/NYSCF/ScaleFEx/blob/main/ScaleFEx_from_crop/compute_ScaleFEx.py): 
-2. [`compute_measurements_functions.py`](https://github.com/NYSCF/ScaleFEx/blob/main/ScaleFEx_from_crop/compute_measurements_functions.py)
+1. [`compute_ScaleFEx.py`](https://github.com/NYSCF/ScaleFEx/blob/main/ScaleFEx_from_crop/compute_ScaleFEx.py): contains class for extracting all ScaleFEx features from a single-cell, multi-channel image crop
+2. [`compute_measurements_functions.py`](https://github.com/NYSCF/ScaleFEx/blob/main/ScaleFEx_from_crop/compute_measurements_functions.py): contains individual functions for extracting various types of features and aggregating them into a usable output for the class in `compute_ScaleFEx.py`
 
 ### [`data_query`](https://github.com/NYSCF/ScaleFEx/tree/main/data_query)
 This directory contains code for querying data from a local directory or an AWS S3 bucket, depending on the user's specfication
-1. [`query_functions_local.py`](https://github.com/NYSCF/ScaleFEx/blob/main/data_query/query_functions_local.py)
-2. [`query_functions_AWS.py`](https://github.com/NYSCF/ScaleFEx/blob/main/data_query/query_functions_AWS.py)
+1. [`query_functions_local.py`](https://github.com/NYSCF/ScaleFEx/blob/main/data_query/query_functions_local.py): functions for querying data stored locally, as well as helper functions for loading and preprocessing images
+2. [`query_functions_AWS.py`](https://github.com/NYSCF/ScaleFEx/blob/main/data_query/query_functions_AWS.py): functions for querying data stored on an S3 bucket, as well as helper functions for loading and preprocessing images
 
 ### [`Quality_control_HCI`](https://github.com/NYSCF/ScaleFEx/tree/main/Quality_control_HCI)
 This directory contains code for computing site-level image quality metrics to help users assess potential issues with their dataset (e.g., blur, exposure, etc)
-1. [`compute_global_values.py`](https://github.com/NYSCF/ScaleFEx/blob/main/Quality_control_HCI/compute_global_values.py)
+1. [`compute_global_values.py`](https://github.com/NYSCF/ScaleFEx/blob/main/Quality_control_HCI/compute_global_values.py): contains code for:
+   - computing image statistics for quality assessment of images (e.g., SNR, Blur, intensity, neurite lengths)
+   - computing skeletons of an image with neurites (to record "neural_len" QC metric)
+   - retrieving coordinates from nuclei segmentation masks
+
+
+### More Details
+More detailed descriptions of these modules can be found in their individual `README.md` files
