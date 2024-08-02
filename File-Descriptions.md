@@ -19,14 +19,14 @@ Testing via [pytest](https://docs.pytest.org/en/stable/):
 
 ### AWS-Specific Files
 
-1. [`AWS_scalefex_main.py`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_scalefex_main.py):
-2. [`AWS_scalefex_extraction.py`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_scalefex_extraction.py):
-3. [`AWS_requirements.txt`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_requirements.txt):
+1. [`AWS_scalefex_main.py`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_scalefex_main.py): Contains main class for running the master ScaleFEx pipeline on AWS
+2. [`AWS_scalefex_extraction.py`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_scalefex_extraction.py): Contains main class for running the ScaleFEx pipeline on each worker machines on AWS
+3. [`AWS_requirements.txt`](https://github.com/NYSCF/ScaleFEx/blob/main/AWS_requirements.txt): Contains all python libraries to be installed on each virtual machine on AWS
 
 [`Templates/`](https://github.com/NYSCF/ScaleFEx/tree/main/Templates):
-1. [`CloudFormationS3ExecutionPolicy.json`](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/CloudFormationS3ExecutionPolicy.json):
-2. [`Infrastruction.yaml`](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/Infrastructure.yaml):
-3. [`ScaleFEx_init.yaml`](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/ScaleFEx_init.yaml):
+1. [`CloudFormationS3ExecutionPolicy.json`](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/CloudFormationS3ExecutionPolicy.json): Permission json for AWS ScaleFEx user
+2. [`Infrastructure.yaml`](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/Infrastructure.yaml): Cloudformation template to deploy to build security infra used by the machines
+3. [`ScaleFEx_init.yaml`](https://github.com/NYSCF/ScaleFEx/blob/main/Templates/ScaleFEx_init.yaml): Cloudformation template to deploy to run ScaleFEx 
 
 ### Other Files
 
