@@ -9,7 +9,7 @@ With ScaleFEx on AWS, we built a begginner friendly approach, leveraging Infrast
 
 Follow this technical documentation to deploy ScaleFEx on the AWS cloud. 
 
-**Step 1: Set Up IAM Policy and User Permissions**
+### **Step 1: Set Up IAM Policy and User Permissions**
 
 This first step is for the administrator of the account to take care of. You will create an account with the necessary permissions to deploy ScaleFEx.
 Use the admin account to log in to the AWS Management Console.
@@ -21,7 +21,7 @@ Use the admin account to log in to the AWS Management Console.
     
 - Go to **Users** > select the `scalefex` user > **Permissions** > **Add permissions**. Attach the `CloudFormationS3ExecutionPolicy`.
 
-**Step 2: Prepare and Execute CloudFormation Templates**
+### **Step 2: Prepare and Execute CloudFormation Templates**
 
 Now log out of AWS and log back into the AWS console as the newly created scalefex user. 
 
@@ -33,7 +33,7 @@ Now log out of AWS and log back into the AWS console as the newly created scalef
     
 **Steps 1 and 2 are initialization steps that will only need to be followed once. They enable the ScaleFEx implementation to run.**
 
-**Step 3: Run ScaleFEx** 
+### **Step 3: Run ScaleFEx** 
 
 This last step will be followed for each run to be computed. It will create and then delete the infrastructure specific to your run.
 
@@ -59,5 +59,3 @@ It also creates an Instance profile that will be used by the different machines.
 Theses will then be referenced in the second template that will instanciate the AWS_scalefex_main python script. This script will compute the 'flat field correction', divide the dataset into subsets as well as deploy and monitor the N processing machines that will extract the ScaleFEx features based on the parameters. 
 
 The machines, after processing the data, will upload the results back to S3 and be terminated automatically.
-
-===
