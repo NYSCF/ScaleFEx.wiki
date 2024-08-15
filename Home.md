@@ -87,16 +87,16 @@ These steps will set up the environment with all necessary dependencies isolated
    From the terminal:
    After setting the parameters of the yaml file, navigate to the folder of your code and execute
    ```
-   python vector_extraction_class.py
+   python vector_extraction_class.py -p your_parameters_file.yaml
    ```
-   
+   if no parameters file is passed using the `-p` flag, `parameters.yaml` will be used by default
 ### Example
 
-[TO BE DONE]: jupyter notebook with example of a site
+A notebook for running our pipeline on a single is field is included [here](https://github.com/NYSCF/ScaleFEx/blob/main/test_sample_dataset.ipynb).
 
 ### Contributing
 
-We welcome contributions to ScaleFEx℠. ? Please read `CONTRIBUTING.md` for guidance on submitting pull requests.
+We welcome contributions to ScaleFEx℠. Please read `CONTRIBUTING.md` for guidance on submitting pull requests.
 
 ### License
 
