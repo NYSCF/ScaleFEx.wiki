@@ -92,16 +92,11 @@ These steps will set up the environment with all necessary dependencies isolated
    if no parameters file is passed using the `-p` flag, `parameters.yaml` will be used by default
 ### Example
 
-A notebook for running our pipeline on a single is field is included [here](https://github.com/NYSCF/ScaleFEx/blob/main/test_sample_dataset.ipynb).
-
-### Contributing
-
-We welcome contributions to ScaleFEx℠. Please read `CONTRIBUTING.md` for guidance on submitting pull requests.
+A example notebook for running our pipeline on a single is field is included [here](https://github.com/NYSCF/ScaleFEx/blob/main/test_sample_dataset.ipynb).
 
 ### License
 
-ScaleFEx℠ is released under the MIT License. [To be updated] See [LICENSE.md](LICENSE.md) for more details.
-
+ScaleFEx℠ is released under the Clear BSD License. See [LICENSE.md](LICENSE.md) for more details.
+<!-- 
 ### Acknowledgements
-??? maybe
-This project is supported by researchers dedicated to advancing drug discovery and understanding disease mechanisms through image-based cellular profiling.
+This project is supported by researchers dedicated to advancing drug discovery and understanding disease mechanisms through image-based cellular profiling. -->
