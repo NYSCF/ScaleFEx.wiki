@@ -111,7 +111,7 @@ There are three main results output by the pipeline:
    
 ### Example
 
-A example notebook for running our pipeline on a single is field is included [here](https://github.com/NYSCF/ScaleFEx/blob/main/test_sample_dataset.ipynb).
+A example notebook for running our pipeline on a single field is included [here](https://github.com/NYSCF/ScaleFEx/blob/main/test_sample_dataset.ipynb).
 
 ### License
 
