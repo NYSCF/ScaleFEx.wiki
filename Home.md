@@ -20,7 +20,7 @@ Follow these steps to set up and run ScaleFEx:
 Ensure you have Conda installed, then create a new environment:
 
 ```
-conda create --name ScaleFEx python=3.8
+conda create --name ScaleFEx python=3.12
 conda activate ScaleFEx
 ```
 ### 2. Clone the Repository
