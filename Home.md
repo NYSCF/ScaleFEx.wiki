@@ -73,7 +73,7 @@ NOTE: The plate identifiers do not need to contain all the strings within the fo
   * **visualize_crops**: False ; visualizes the crop of the cell. This helps setting the best ROI size, but we suggest to visualize the crop for testing, but to turn it off during the processing of large screens
     
    **AWS parameters**  
-For a full description on how to run ScaleFEx on AWS, see the Wiki page here[https://github.com/NYSCF/ScaleFEx/wiki/Running-ScaleFEx-on-AWS]
+For a full description on how to run ScaleFEx on AWS, see the Wiki page [here] (https://github.com/NYSCF/ScaleFEx/wiki/Running-ScaleFEx-on-AWS)
    - **s3_bucket**: 'your-bucket'; name of the S3 Bucket storing your images
    - **nb_subsets**: 6; how many machines per plate you want to deploy
    - **subset_index**: 'all'; can use an int to compute a specific subset to compute (i.e:'2')
