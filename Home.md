@@ -38,7 +38,7 @@ These steps will set up the environment with all necessary dependencies isolated
 
 ### Usage
 
-#### 1. **Set Parameters**: Configure `parameters.yaml` with your dataset paths and processing preferences.
+1. **Set Parameters**: Configure `parameters.yaml` with your dataset paths and processing preferences.
     - **vector_type**: Write 'scalefex' for the feature vector, '' if you want only the preprocessing part (specified below)
     - **resource**: 'local' for local computation, 'AWS' for cloud computing
     - **n_of_workers**: 60 ;int, n of workers to use in parallel. If computing on AWS, this parameter will be ignored, as it is fixed in the AWS framework
@@ -48,33 +48,32 @@ These steps will set up the environment with all necessary dependencies isolated
     - **plates**: ['1','2'] ;if you want to process a subset of plates, 'all' for all of the ones found in the folder
     - **max_file_size**: 2000 ; max file size in MB before new file is created
     - **overwrite**: True ; if True, overwrite existing files for the specified experiment; else, append results to existing files
-    - 
-    - **plate_identifiers**: ['Plate','_'] ;identifier for finding the plate number; should directly precede and follow the plate identifier (eg exp_folder/Plate1/)
-    - **pattern**: 'Images/<Well>f<Site>p<Plane(2)>-<Channel(3)>.<ext>' # pattern of the image file: specify all the characters that make up the filepath indicating the location (more details in the [Querying Data section](https://github.com/NYSCF/ScaleFEx/wiki/Querying-Data)) 
-    - **file_extensions**: ['tiff',] ; specify the extensions of the image files 
-    - **image_size**: [2160,2160] ;size of the image
-    - **channel**: ['ch4','ch1', 'ch5',  'ch3', 'ch2'] ;channels to be processed. NOTE: the nuclear channel should be first
-    - **zstack**: False ;Set to True if you have multi-plane images
-    - **ROI**: 150 ;Radius of the crop to be cut around the cell
-    -     - **QC**: True ;True if the user wants to compute a tile-level Quality Control step
-    - **FFC**: True ;True to compute the Flat Field Correction
-    - **FFC_n_images**: 500 ; n of images to be used to produce the background trend image for the Flat Field Correction
-    - **downsampling**: 1 ;Downsampling ratio
-    - **csv_coordinates**: '' ; '' if you don't want to use a pre-computed coordinates file, otherwise, path to the coordinate file. The columns and format of the csv file needs to be as follows, which is the output of the pipeline: <img width="496" alt="image" src="https://github.com/NYSCF/NYSCF_HCI_image_processing/assets/23292813/e25a6268-60e6-4297-9532-a20d4c373e21">
-    
-    If another code is used to extract the coordinates and the information about the distance is missing, make an empty column called distance
-    - **segmenting_function**: 'Nuclei_segmentation.nuclei_location_extraction' for threholding method
-    - **save_coordinates**: True ; save a csv file with the coordinates for each plate
-    - **min_cell_size**: 200 ;min area of the cell, all the object with smaller area will be removed
-    - **max_cell_size**: 100000 ;max area of the cell, all the object with bigger area will be removed
-    - **visualization**: False ; if true, the segmentation masks of the entire field will be visualizaed (using matplotlib). NOTE: we suggest to visualize the masks for testing, but to turn it off during the processing of large screens
-    - **RNA_channel**: 'ch5' ;RNA channel (if any) #set only if you want to compute ScaleFex
-    - **Mito_channel**: 'ch2' ;Mitochpndria channel (if any) #set only if you want to compute ScaleFex
+    - **plate_identifiers**: ['Plate','_'] ;identifier for finding the plate number; should directly precede and follow the plate identifier (eg for the default values the plate name extracted would be 1: exp_folder/Plate1/*.tiffs)
 
-    - **visualize_masks**: False ; visualize the segmentation mask from each channel. NOTE: we suggest to visualize the masks for testing, but to turn it off during the processing of large screens
-    - **visualize_crops**: False ; visualizes the crop of the cell. This helps setting the best ROI size, but we suggest to visualize the crop for testing, but to turn it off during the processing of large screens
+NOTE: The plate identifiers do not need to contain all the strings within the folder, but just the strings that are constant and can identify the plate. The identifiers are used to identify the plate even when the folder patterns are not the same. Eg sometimes folders include time stamps and it would be hard to query the plate wothout imputing all of the folders. (example: exp_folder/some_strings < identifier1 > Plate < identifier2 > some_other_string/*.tiffs)
+  * **pattern**: 'Images/<Well>f<Site>p<Plane(2)>-<Channel(3)>.<ext>' # pattern of the image file: specify all the characters that make up the filepath indicating the location (more details in the [Querying Data section](https://github.com/NYSCF/ScaleFEx/wiki/Querying-Data)) 
+**fi* * le_extensions**: ['tiff',] ; specify the extensions of the image files 
+  * **image_size**: [2160,2160] ;size of the image
+  * **channel**: ['ch4','ch1', 'ch5',  'ch3', 'ch2'] ;channels to be processed. NOTE: the nuclear channel should be first
+  * **zstack**: False ;Set to True if you have multi-plane images
+  * **ROI**: 150 ;Radius of the crop to be cut around the cell
+  * **QC**: True ;True if the user wants to compute a tile-level Quality Control step
+  * **FFC**: True ;True to compute the Flat Field Correction
+  * **FFC_n_images**: 500 ; n of images to be used to produce the background trend image for the Flat Field Correction
+  * **downsampling**: 1 ;Downsampling ratio
+  * **csv_coordinates**: '' ; '' if you don't want to use a pre-computed coordinates file, otherwise, path to the coordinate file. The columns and format of the csv file needs to be as follows, which is the output of the pipeline: <img width="496" alt="image" src="https://github.com/NYSCF/NYSCF_HCI_image_processing/assets/23292813/e25a6268-60e6-4297-9532-a20d4c373e21">   If another code is used to extract the coordinates and the information about the distance is missing, make an empty column called distance
+  * **segmenting_function**: 'Nuclei_segmentation.nuclei_location_extraction' for threholding method
+  * **save_coordinates**: True ; save a csv file with the coordinates for each plate
+  * **min_cell_size**: 200 ;min area of the cell, all the object with smaller area will be removed
+  * **max_cell_size**: 100000 ;max area of the cell, all the object with bigger area will be removed
+  * **visualization**: False ; if true, the segmentation masks of the entire field will be visualizaed (using matplotlib). NOTE: we suggest to visualize the masks for testing, but to turn it off during the processing of large screens
+  * **RNA_channel**: 'ch5' ;RNA channel (if any) #set only if you want to compute ScaleFex
+  * **Mito_channel**: 'ch2' ;Mitochpndria channel (if any) #set only if you want to compute ScaleFex
+  * **visualize_masks**: False ; visualize the segmentation mask from each channel. NOTE: we suggest to visualize the masks for testing, but to turn it off during the processing of large screens
+  * **visualize_crops**: False ; visualizes the crop of the cell. This helps setting the best ROI size, but we suggest to visualize the crop for testing, but to turn it off during the processing of large screens
     
    **AWS parameters**  
+For a full description on how to run ScaleFEx on AWS, see the Wiki page here[https://github.com/NYSCF/ScaleFEx/wiki/Running-ScaleFEx-on-AWS]
    - **s3_bucket**: 'your-bucket'; name of the S3 Bucket storing your images
    - **nb_subsets**: 6; how many machines per plate you want to deploy
    - **subset_index**: 'all'; can use an int to compute a specific subset to compute (i.e:'2')
