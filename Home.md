@@ -75,7 +75,7 @@ NOTE: The plate identifiers do not need to contain all the strings within the fo
    **AWS parameters**  
 For a full description on how to run ScaleFEx on AWS, see the Wiki page [here] (https://github.com/NYSCF/ScaleFEx/wiki/Running-ScaleFEx-on-AWS)
    - **s3_bucket**: 'your-bucket'; name of the S3 Bucket storing your images
-   - **nb_subsets**: 6; how many machines per plate you want to deploy
+   - **nb_subsets**: 6; how many machines per plate you want to deploy. A good number would be n_of_wells_per_plate/n_of_workers. We defaulted the n_of_workers=40, so in this case 6 comes from our standard n of wells 240/40=6
    - **subset_index**: 'all'; can use an int to compute a specific subset to compute (i.e:'2')
    - **region**: 'us-east-1'; what region you want to deploy machines into
    - **instance_type**: 'c5.12xlarge' ; Machine type/size
@@ -85,8 +85,10 @@ For a full description on how to run ScaleFEx on AWS, see the Wiki page [here] (
    - **ScaleFExSubnetC**: 'subnet-0811845bbe0f6b56e' ; third subnet you want to use, if only one use the same
    - **security_group_id**: 'sg-0e85edf74867bae19' ; security group you want to use, empty string if you want to use the default one
   
-    For the number of subsets here are some guidances. If you have a bigger dataset, you can use several virtual machines, each will compute a subset of your plate.
-    Each machine computes 40 wells in parallel, if you have 240 wells in your plate for instance : 240/40 = 6 subsets would be the most optimal.
+For the number of subsets here are some guidances. If you have a large dataset, you can use several virtual machines to scale with the dataset size, each will compute a subset of your plate.
+Each machine is set to compute 40 wells in parallel, if you have 240 wells in your plate for instance : 240/40 = 6 subsets would be the most optimal. 
+
+For expert users: if you wish to change machines and workers... [Gab to complete]
   
 #### 2. **Execute Analysis**:
     
