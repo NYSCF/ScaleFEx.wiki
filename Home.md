@@ -13,6 +13,8 @@ Read more about it in the preprint: https://doi.org/10.1101/2023.07.06.547985
 - **AWS implementation**: to scale up even more. Easy to deploy. Cheaper and faster than the state of the art
 
 # Installation Instructions
+For a full description on how to run ScaleFEx on AWS, see the Wiki page [here](https://github.com/NYSCF/ScaleFEx/wiki/Running-ScaleFEx-on-AWS)
+
 
 Follow these steps to set up and run ScaleFEx:
 
