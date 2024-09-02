@@ -62,6 +62,6 @@ The user can input some parameters when deploying the template that then will be
 The first template creates a Virtual Private Cloud (VPC) and several subnets as well as a security group.
 It also creates an Instance profile that will be used by the different machines.
 
-These will then be referenced in the second template that will instantiate a linux EC2-instance and run the AWS_scalefex_main.py python script. This script will compute the 'flat field correction', divide the dataset into subsets as well as deploy and monitor the N spot instances, machines that will execute the scalefex_extraction code that will extract the ScaleFEx features based on the parameters passed. 
+These will then be referenced in the second template that will instantiate a linux EC2-instance and run the AWS_scalefex_main.py python script. This script will compute the 'flat field correction', divide the dataset into subsets based on the number of subsets passed as argument and on the size of the total dataset. Then it deploys and monitors the N spot instances, machines that will execute the scalefex_extraction code and will extract the ScaleFEx features based on the parameters passed. 
 
 The machines, after processing the data, will upload the results back to S3 and be terminated automatically. 
