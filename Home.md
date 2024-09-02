@@ -90,7 +90,7 @@ For a full description on how to run ScaleFEx on AWS, see the Wiki page [here] (
 For the number of subsets here are some guidances. If you have a large dataset, you can use several virtual machines to scale with the dataset size, each will compute a subset of your plate.
 Each machine is set to compute 40 wells in parallel, if you have 240 wells in your plate for instance : 240/40 = 6 subsets would be the most optimal. 
 
-For expert users: if you wish to change machines and workers... [Gab to complete]
+If you wish to change machines types and number of workers, please refer to the 'Running-ScaleFEx-on-AWS' section.
   
 #### 2. **Execute Analysis**:
     
