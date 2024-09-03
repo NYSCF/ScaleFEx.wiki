@@ -92,7 +92,7 @@ Each machine is set to compute 40 wells in parallel, if you have 240 wells in yo
 
 If you wish to change machines types and number of workers, please refer to the 'Running-ScaleFEx-on-AWS' section.
   
-#### 2. **Execute Analysis**:
+#### 5. **Execute Analysis**:
     
    If running the code locally:  
    From the terminal:
@@ -102,7 +102,7 @@ If you wish to change machines types and number of workers, please refer to the 
    ```
    if no parameters file is passed using the `-p` flag, `parameters.yaml` will be used by default
 
-#### 3. **File Output**:
+#### 6. **File Output**:
 There are three main results output by the pipeline:
 1. ScaleFEx feature vectors: these are saved to a series of CSV files each of `max_file_size` MB (or less if its last file)
 2. Quality control metrics: these are saved to a single file, with metrics for each channel of each site image (see details [here](https://github.com/NYSCF/ScaleFEx/wiki/Quality-Control))
@@ -114,7 +114,7 @@ There are three main results output by the pipeline:
 
    This file is used to resume computation if the pipeline is interrupted (i.e., if a site is found in this file, it is assumed that it's already been analyzed; see the `overwrite` parameter)
    
-### Example
+### 7 Example
 
 A example notebook for running our pipeline on a single field is included [here](https://github.com/NYSCF/ScaleFEx/blob/main/test_sample_dataset.ipynb). To run it, make sure to have installed the correct library (on terminal input `pip install notebook`)
 
