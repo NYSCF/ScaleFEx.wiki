@@ -38,9 +38,9 @@ pip install .
 ```
 These steps will set up the environment with all necessary dependencies isolated to ensure everything works smoothly.
 
-### Usage
+### 4. Parameters setup
+Navigate to the folder where the repository was cloned and open the `parameters.yaml` file to edit it. Once the code is run, a copy of the used parameters will be saved for your records. NOTE: if you leave the parameters as they are, the code will compute ScaleFEx on the sample dataset provided
 
-1. **Set Parameters**: Configure `parameters.yaml` with your dataset paths and processing preferences.
 * **vector_type**: Write 'scalefex' for the feature vector, '' if you want only the preprocessing part (specified below)
 * **resource**: 'local' for local computation, 'AWS' for cloud computing
 * **n_of_workers**: 60 ;int, n of workers to use in parallel. If computing on AWS, this parameter will be ignored, as it is fixed in the AWS framework
@@ -116,7 +116,9 @@ There are three main results output by the pipeline:
    
 ### Example
 
-A example notebook for running our pipeline on a single field is included [here](https://github.com/NYSCF/ScaleFEx/blob/main/test_sample_dataset.ipynb).
+A example notebook for running our pipeline on a single field is included [here](https://github.com/NYSCF/ScaleFEx/blob/main/test_sample_dataset.ipynb). To run it, make sure to have installed the correct library (on terminal input `pip install notebook`)
+
+An example of a possible analysis that can be performed on the ScaleFEx features is outlined in [demos/demo_scalefex_analysis.ipynb](https://github.com/NYSCF/ScaleFEx/blob/main/demos/demo_scalefex_analysis.ipynb)`
 
 ### License
 
